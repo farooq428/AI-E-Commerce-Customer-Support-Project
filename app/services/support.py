@@ -1,4 +1,5 @@
 import re
+import hmac
 from typing import Any
 
 from app.db.database import Database
@@ -8,7 +9,7 @@ from app.rag.retriever import PolicyRetriever
 from app.services.llm import ResponseGenerator, INJECTION_PATTERNS
 
 PAYMENT_PATTERN = re.compile(r"\b(payment failed|payment issue|payment problem|payment do dafa|charged twice|double charge|charged|money deducted|amount deducted|paid but|payment not|payment cut|payment nahi|do dafa cut|transaction|card details|bank account|credit card|debit card|fraud|unauthorized transaction)\b", re.I)
-SENSITIVE_PATTERN = re.compile(r"\b(password|passcode|otp|one[- ]time code|national id|cnic|identity number|bank pin)\b", re.I)
+SENSITIVE_PATTERN = re.compile(r"\b(password|passcode|otp|one[- ]time code|national id|cnic|identity number|bank pin|bank account|account number|card number|card details|iban|cvv|security code|email address|phone number)\b|\b(?:\+?92|0)?3\d{2}[- ]?\d{7}\b|\b\d{5}-\d{7}-\d\b|\b\d{13}\b|\b(?:\d[ -]*?){13,19}\b|\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b", re.I)
 COMPLAINT_PATTERN = re.compile(r"\b(supervisor|manager|complaint|legal action|lawyer|unacceptable|angry|furious|frustrated|disappointed)\b", re.I)
 DAMAGED_INTENTS = {"damaged_item"}
 POLICY_INTENTS = {"delivery_delay", "cancellation", "return", "refund"}

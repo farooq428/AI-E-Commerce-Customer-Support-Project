@@ -68,8 +68,17 @@ class Database:
                     escalated INTEGER NOT NULL,
                     created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS request_monitoring (
+                    request_id TEXT PRIMARY KEY,
+                    model_version TEXT NOT NULL,
+                    status_code INTEGER NOT NULL,
+                    latency_ms REAL NOT NULL,
+                    drift_score REAL NOT NULL DEFAULT 0,
+                    created_at TEXT NOT NULL
+                );
                 CREATE INDEX IF NOT EXISTS idx_ticket_created ON support_tickets(created_at);
                 CREATE INDEX IF NOT EXISTS idx_log_created ON operational_logs(created_at);
+                CREATE INDEX IF NOT EXISTS idx_monitoring_created ON request_monitoring(created_at);
             """)
 
     @staticmethod
@@ -114,6 +123,15 @@ class Database:
         # Store operational metadata only; customer message text is deliberately excluded.
         with self.session() as conn:
             conn.execute("INSERT INTO operational_logs(request_id, intent, sentiment, response_ms, escalated, created_at) VALUES (?, ?, ?, ?, ?, ?)", (request_id or uuid.uuid4().hex, intent, sentiment, response_ms, int(escalated), utc_now()))
+
+    def log_monitoring(self, request_id: str, model_version: str, status_code: int, latency_ms: float, drift_score: float = 0.0) -> None:
+        with self.session() as conn:
+            conn.execute("INSERT OR REPLACE INTO request_monitoring(request_id, model_version, status_code, latency_ms, drift_score, created_at) VALUES (?, ?, ?, ?, ?, ?)", (request_id, model_version, status_code, latency_ms, drift_score, utc_now()))
+
+    def monitoring_rows(self, limit: int = 1000) -> list[dict[str, Any]]:
+        with self.session() as conn:
+            rows = conn.execute("SELECT request_id, model_version, status_code, latency_ms, drift_score, created_at FROM request_monitoring ORDER BY created_at DESC LIMIT ?", (min(max(limit, 1), 5000),)).fetchall()
+        return [dict(row) for row in rows]
 
     def metrics(self) -> dict[str, Any]:
         with self.session() as conn:

@@ -44,16 +44,17 @@ def train_sentiment_model(csv_path: Path | str | None = None, model_path: Path |
 
 
 class SentimentAnalyzer:
-    def __init__(self, model_path: Path | str = MODEL_PATH):
+    def __init__(self, model_path: Path | str = MODEL_PATH, use_rules: bool = True):
         self.model = joblib.load(model_path) if Path(model_path).exists() else None
+        self.use_rules = use_rules
 
     def predict(self, text: str) -> dict:
         normalized = clean_text(text)
-        if any(cue in normalized for cue in NEGATIVE_CUES):
+        if self.use_rules and any(cue in normalized for cue in NEGATIVE_CUES):
             return {"sentiment": "negative", "confidence": 0.82}
-        if any(cue in normalized for cue in POSITIVE_CUES):
+        if self.use_rules and any(cue in normalized for cue in POSITIVE_CUES):
             return {"sentiment": "positive", "confidence": 0.82}
-        if any(cue in normalized for cue in NEUTRAL_CUES):
+        if self.use_rules and any(cue in normalized for cue in NEUTRAL_CUES):
             return {"sentiment": "neutral", "confidence": 0.78}
         if self.model is None:
             return {"sentiment": "neutral", "confidence": 0.0}

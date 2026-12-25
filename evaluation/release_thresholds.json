@@ -1,0 +1,9 @@
+{
+  "intent_accuracy_min": 0.90,
+  "intent_macro_f1_min": 0.85,
+  "sentiment_accuracy_min": 0.80,
+  "max_error_rate": 0.05,
+  "max_p95_latency_ms": 8000,
+  "golden_cases_min": 20,
+  "critical_cases_min": 4
+}

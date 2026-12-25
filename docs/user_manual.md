@@ -8,7 +8,7 @@
 
 ## Order tracking
 1. Open **Order Tracking**.
-2. Enter both the synthetic order reference and its verification code.
+2. Enter both the synthetic order reference and its verification code. The frontend sends the code in an HTTP header, not a URL.
 3. Only a matching pair displays the item, date, and status. Unknown references and incorrect codes produce the same message.
 4. Demo values: ORD-1001 / 2471 (Wireless Earbuds), ORD-1003 / 4916 (Insulated Water Bottle).
 

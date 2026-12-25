@@ -56,7 +56,7 @@ The Streamlit client submits validated messages to FastAPI. The service runs int
 
 ## 10. NLP Model Development
 
-The preprocessing step normalizes Unicode, lowercase, whitespace, and URLs while retaining Roman Urdu text and punctuation. The intent model uses word-level TF-IDF features with unigram/bigram terms, sublinear term frequency, and a class-weighted Logistic Regression classifier. An 80/20 stratified split with fixed seed 42 produces repeatable validation metrics. The serialized artifact is created at first initialization in `models/intent_model.joblib`. The class probabilities are used as a routing confidence heuristic, not as calibrated probabilities.
+The preprocessing step normalizes Unicode, lowercase, whitespace, and URLs while retaining Roman Urdu text and punctuation. The intent model uses word-level TF-IDF features with unigram/bigram terms, sublinear term frequency, and a class-weighted Logistic Regression classifier. A small explicit bilingual cue layer handles high-precision spelling/synonym variants before the classifier fallback. An 80/20 stratified split with fixed seed 42 reports the underlying estimator's validation metrics; golden metrics measure the complete prediction function including the cue layer. The serialized artifact is created at first initialization in `models/intent_model.joblib`. The class probabilities are used as a routing confidence heuristic, not as calibrated probabilities.
 
 ## 11. Sentiment Analysis
 
@@ -68,7 +68,7 @@ Original documents in `knowledge_base/policies/` cover delivery, cancellation, r
 
 ## 13. Database Design
 
-SQLite contains three tables. `orders` stores synthetic reference, hashed verification code, product, date, and statuses; lookup requires both reference and code. `support_tickets` stores ticket category, minimally necessary/redacted message, status, priority, and timestamps. `operational_logs` stores request identifier, predicted intent/sentiment, response time, escalation flag, and timestamp—but not the customer message. Parameterized statements protect against SQL injection. Same not-found behavior for invalid reference and code limits order enumeration.
+SQLite contains three tables. `orders` stores synthetic reference, hashed verification code, product, date, and statuses; lookup requires both reference and code, with the code sent as an HTTP header rather than a URL parameter. `support_tickets` stores ticket category, minimally necessary/redacted message, status, priority, and timestamps. `operational_logs` stores request identifier, predicted intent/sentiment, response time, escalation flag, and timestamp—but not the customer message. Parameterized statements protect against SQL injection. Same not-found behavior for invalid reference and code limits order enumeration.
 
 ## 14. Backend Implementation
 
@@ -84,7 +84,7 @@ Automated tests cover text normalization and model loading; SQLite order verific
 
 ## 17. Results
 
-Final run (Python 3.12.9; 168 synthetic training examples; 28 disjoint golden examples): intent validation accuracy 76.47%, macro-F1 0.7503; held-out golden intent accuracy 89.29%, macro-F1 0.8943; golden sentiment accuracy 96.43%; critical escalation 4/4 (100%). The accuracy target of 90% is **not met** on the held-out set; the macro-F1 and small critical-case targets are met on these synthetic examples only. Retrieval source hit rate was 10/10 (100%) at top-1 over ten authored policy queries; this is retrieval selection, not answer groundedness. An 80-request in-process offline benchmark measured p50 9.14 ms and p95 27.62 ms on the current machine, excluding HTTP/UI and hosted LLM latency. Answer correctness, semantic groundedness, real user usefulness, median handling-time reduction, and production p95 remain unmeasured. No interviews have been conducted or claimed. See `evaluation/results.json`, `evaluation/rag_results.json`, and `evaluation/performance_results.json` for generated records.
+Final run (Python 3.12.9; 168 synthetic training examples; 28 disjoint, separately authored golden examples): intent validation accuracy 76.47%, macro-F1 0.7503; held-out golden intent accuracy 53.57%, macro-F1 0.5420; golden sentiment accuracy 57.14%; critical escalation 4/4 (100%). The intent accuracy, macro-F1, and sentiment results are **below project targets** on this unseen synthetic set; the 90% intent accuracy target is unmet. The four critical escalation examples passed, but this tiny check is not sufficient to establish 100% critical-case accuracy generally. Retrieval source hit rate was 10/10 (100%) at top-1 over ten authored policy queries; this is retrieval selection, not answer groundedness. The final 80-request in-process offline benchmark measured p50 6.32 ms and p95 12.46 ms on the current machine, excluding HTTP/UI and hosted LLM latency. Answer correctness, semantic groundedness, real user usefulness, median handling-time reduction, and production p95 remain unmeasured. No interviews have been conducted or claimed. See `evaluation/results.json`, `evaluation/rag_results.json`, and `evaluation/performance_results.json` for generated records.
 
 ## 18. Responsible AI
 

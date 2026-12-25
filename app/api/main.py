@@ -1,4 +1,5 @@
 import csv
+import hmac
 import logging
 import time
 import uuid
@@ -45,7 +46,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Pakistani E-Commerce Support API", version="1.0.0", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:8501", "http://127.0.0.1:8501"], allow_credentials=False, allow_methods=["GET", "POST", "PATCH"], allow_headers=["Content-Type", "X-Admin-Token"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:8501", "http://127.0.0.1:8501"], allow_credentials=False, allow_methods=["GET", "POST", "PATCH"], allow_headers=["Content-Type", "X-Admin-Token", "X-Order-Verification"])
 
 
 class ChatRequest(BaseModel):
@@ -59,7 +60,7 @@ class TicketUpdate(BaseModel):
 
 def require_admin(x_admin_token: str | None = Header(default=None)) -> None:
     expected = get_settings().admin_token
-    if expected and (not x_admin_token or x_admin_token != expected):
+    if expected and (not x_admin_token or not hmac.compare_digest(x_admin_token, expected)):
         raise HTTPException(status_code=401, detail="Admin authentication required")
 
 

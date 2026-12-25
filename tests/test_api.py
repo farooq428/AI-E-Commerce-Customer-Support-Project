@@ -9,9 +9,13 @@ def test_health_chat_order_and_admin_routes():
         assert chat.status_code == 200
         assert chat.json()["response"]
         assert chat.json()["sources"]
-        assert client.get("/orders/ORD-1001", params={"verification_code": "2471"}).status_code == 200
-        assert client.get("/orders/ORD-1001", params={"verification_code": "0000"}).status_code == 404
+        assert client.get("/orders/ORD-1001", headers={"X-Order-Verification": "2471"}).status_code == 200
+        assert client.get("/orders/ORD-1001", headers={"X-Order-Verification": "0000"}).status_code == 404
         assert client.get("/orders/ORD-1001").status_code == 422
+        escalation = client.post("/chat", json={"message": "I was charged twice for this order", "language": "English"})
+        assert escalation.json()["escalated"] is True
+        ticket_id = escalation.json()["ticket_id"]
+        assert client.patch(f"/tickets/{ticket_id}", json={"status": "in_progress"}).json()["status"] == "in_progress"
         assert client.get("/tickets").status_code == 200
         assert client.get("/admin/metrics").json()["total_queries"] >= 1
 

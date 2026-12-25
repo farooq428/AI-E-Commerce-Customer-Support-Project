@@ -61,15 +61,17 @@ def train_intent_model(csv_path: Path | str | None = None, model_path: Path | st
 
 
 class IntentClassifier:
-    def __init__(self, model_path: Path | str = MODEL_PATH):
+    def __init__(self, model_path: Path | str = MODEL_PATH, use_rules: bool = True):
         self.model_path = Path(model_path)
         self.model = joblib.load(self.model_path) if self.model_path.exists() else None
+        self.use_rules = use_rules
 
     def predict(self, text: str) -> dict:
         normalized = clean_text(text)
-        for label, cues in INTENT_CUES:
-            if any(cue in normalized for cue in cues):
-                return {"intent": label, "confidence": 0.94}
+        if self.use_rules:
+            for label, cues in INTENT_CUES:
+                if any(cue in normalized for cue in cues):
+                    return {"intent": label, "confidence": 0.94}
         if self.model is None:
             return {"intent": "other", "confidence": 0.0}
         probabilities = self.model.predict_proba([text])[0]
