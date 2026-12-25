@@ -1,0 +1,117 @@
+{
+  "case_count": 10,
+  "top_1_source_accuracy": 1.0,
+  "top_3_source_recall": 1.0,
+  "retrieval_mode": "tfidf-offline",
+  "cases": [
+    {
+      "query": "What is the normal delivery estimate after dispatch?",
+      "expected_source": "delivery.md",
+      "retrieved_sources": [
+        "delivery.md",
+        "returns.md",
+        "refunds.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "Can I cancel the order before the courier receives it?",
+      "expected_source": "cancellation.md",
+      "retrieved_sources": [
+        "cancellation.md",
+        "delivery.md",
+        "returns.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "How many days do I have to return an unused item?",
+      "expected_source": "returns.md",
+      "retrieved_sources": [
+        "returns.md",
+        "damaged_items.md",
+        "delivery.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "Will my approved refund return to my original payment method?",
+      "expected_source": "refunds.md",
+      "retrieved_sources": [
+        "refunds.md",
+        "returns.md",
+        "damaged_items.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "What should I do if the product arrived damaged?",
+      "expected_source": "damaged_items.md",
+      "retrieved_sources": [
+        "damaged_items.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "Does the store guarantee a fixed refund processing time?",
+      "expected_source": "refunds.md",
+      "retrieved_sources": [
+        "refunds.md",
+        "damaged_items.md",
+        "cancellation.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "Do I need to wait for return approval before sending the product?",
+      "expected_source": "returns.md",
+      "retrieved_sources": [
+        "returns.md",
+        "damaged_items.md",
+        "cancellation.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "My tracking has not changed for several business days, who should I contact?",
+      "expected_source": "delivery.md",
+      "retrieved_sources": [
+        "delivery.md",
+        "returns.md",
+        "refunds.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "Can a human review a disputed damaged item and photos?",
+      "expected_source": "damaged_items.md",
+      "retrieved_sources": [
+        "damaged_items.md",
+        "returns.md",
+        "refunds.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    },
+    {
+      "query": "What happens if an order has already been dispatched and I want to cancel?",
+      "expected_source": "cancellation.md",
+      "retrieved_sources": [
+        "cancellation.md",
+        "delivery.md",
+        "returns.md"
+      ],
+      "hit_top_1": true,
+      "hit_top_3": true
+    }
+  ],
+  "note": "Synthetic query/source matching evaluates retrieval only; it is not answer correctness or semantic groundedness."
+}

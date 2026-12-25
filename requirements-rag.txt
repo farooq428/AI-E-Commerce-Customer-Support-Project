@@ -1,0 +1,4 @@
+# Optional dense retrieval backend; install only when Sentence Transformers + ChromaDB are needed.
+-r requirements.txt
+chromadb>=0.6,<1
+sentence-transformers>=3.3,<6

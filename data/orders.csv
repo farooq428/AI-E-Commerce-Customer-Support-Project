@@ -1,0 +1,13 @@
+order_id,verification_code,item_name,order_date,order_status,delivery_status
+ORD-1001,2471,Wireless Earbuds,2026-12-10,shipped,in transit
+ORD-1002,8352,Blue Cotton Kurta,2026-12-12,processing,not dispatched
+ORD-1003,4916,Insulated Water Bottle,2026-12-14,delivered,delivered
+ORD-1004,6205,Phone Case,2026-12-17,shipped,delayed
+ORD-1005,1739,Ceramic Mug Set,2026-12-19,processing,not dispatched
+ORD-1006,9054,Desk Lamp,2026-12-20,delivered,delivered
+ORD-1007,3881,Running Shoes,2026-12-21,shipped,in transit
+ORD-1008,5620,Linen Scarf,2026-12-22,processing,not dispatched
+ORD-1009,7143,Power Bank,2026-12-23,shipped,in transit
+ORD-1010,2968,Notebook Set,2026-12-24,processing,not dispatched
+ORD-1011,4412,Travel Backpack,2026-12-25,shipped,in transit
+ORD-1012,8673,LED Strip Lights,2026-12-25,processing,not dispatched

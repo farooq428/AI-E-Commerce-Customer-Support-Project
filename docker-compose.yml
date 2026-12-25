@@ -1,0 +1,24 @@
+services:
+  api:
+    build: .
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_PATH: storage/support.sqlite3
+      CHROMA_PATH: storage/chroma
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      ENABLE_SENTENCE_TRANSFORMERS: ${ENABLE_SENTENCE_TRANSFORMERS:-false}
+    volumes:
+      - ./storage:/app/storage
+  frontend:
+    build: .
+    command: streamlit run Home.py --server.address=0.0.0.0 --server.port=8501
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      API_BASE_URL: http://api:8000
+    depends_on:
+      - api

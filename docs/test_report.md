@@ -1,0 +1,7 @@
+# Test and Evaluation Report
+
+Run `pytest` for automated unit/API tests and `python -m scripts.evaluate` for the held-out synthetic golden scenarios. The evaluation script writes measured values and confusion matrices to `evaluation/results.json`; values are intentionally generated during setup rather than asserted in advance.
+
+Coverage includes text normalization, trained intent/sentiment prediction, code-verified SQLite order lookup, policy retrieval with source metadata, FastAPI health/chat/order/admin endpoints, invalid inputs, escalation routing, and exclusion/redaction of sensitive user content from operational data.
+
+The final 28-case manually authored synthetic golden set is disjoint from training. Observed: intent accuracy 89.29% (target 90% unmet), macro-F1 0.8943 (target 0.85 met), sentiment accuracy 96.43%, and critical escalation 4/4 (100% on four explicit cases). Training split intent accuracy/macro-F1 were 76.47%/0.7503 and sentiment accuracy 100%. Ten authored policy queries achieved 100% top-1 expected-source retrieval; this does not establish semantic answer correctness. An 80-sample local offline in-process benchmark measured p50 9.14 ms and p95 27.62 ms, excluding network, UI, model download, and hosted LLM calls. Policy groundedness as rated by humans, answer correctness, handling-time reduction, and usefulness ratings remain unmeasured. No user interviews or production measurements are claimed. See generated `evaluation/results.json`, `evaluation/rag_results.json`, and `evaluation/performance_results.json`.

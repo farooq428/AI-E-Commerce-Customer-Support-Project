@@ -1,0 +1,29 @@
+text,intent,sentiment
+Could you share the latest on purchase number 54?,order_status,neutral
+Any movement on my consignment since Monday?,order_status,neutral
+Order ki current halat kya chal rahi hai?,order_status,neutral
+Package trace karne ka link milega?,order_status,neutral
+Courier ne promised din se ab tak call nahi ki.,delivery_delay,negative
+Mera parcel 5 din se route pe atka hua lagta hai.,delivery_delay,negative
+"Expected date nikal chuki, kuch khabar?",delivery_delay,negative
+Delivery service kaafi sust chal rahi hai.,delivery_delay,negative
+Please withdraw my recent purchase before it leaves.,cancellation,neutral
+Kindly void this order from my account.,cancellation,neutral
+Order bhejne se pehle rok sakte ho?,cancellation,neutral
+Abhi wali booking mujhe nahi chahiye.,cancellation,neutral
+How do I ship an item to you for a size mismatch?,return,neutral
+Is exchange allowed for this purchase?,return,neutral
+"Kapray ka size sahi nahi, solution kya hai?",return,negative
+Unopened product ko wapis karne ke liye kya steps hain?,return,neutral
+Payment reverse hone ki timeline kya hai?,refund,neutral
+Cancelled order ki amount account mein kab ayegi?,refund,neutral
+Bank statement mein credit show nahi hua.,refund,negative
+Returned item ka paisa abhi tak pending hai.,refund,negative
+"Received a leaking bottle, need guidance.",damaged_item,negative
+Phone screen pe crack nazar aa raha hai.,damaged_item,negative
+Box ka kona crushed tha aur product dented hai.,damaged_item,negative
+Charger on hi nahi ho raha.,damaged_item,negative
+Do you stock large-size curtains?,other,neutral
+Is gift wrapping offered?,other,neutral
+Website par naya address kaise add karun?,other,neutral
+"Salam, custom order ban jata hai?",other,neutral

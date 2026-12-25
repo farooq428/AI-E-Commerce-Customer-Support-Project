@@ -1,0 +1,169 @@
+text,intent,sentiment,language
+"Where is my order right now? Thanks, that would be great",order_status,positive,english
+"Mera parcel ka status check kar dein. Shukriya, bohat meherbani",order_status,positive,roman_urdu
+Please track my purchase Really appreciate your help,order_status,positive,english
+"Mera package dispatch hua ya nahi? Bohat acha, thank you",order_status,positive,roman_urdu
+"I need an update on my order Thanks, that would be great",order_status,positive,english
+"Meri shipment ka kya scene hai? Shukriya, bohat meherbani",order_status,positive,roman_urdu
+Could you tell me my order progress Really appreciate your help,order_status,positive,english
+"Mere order ki details check karein please. Bohat acha, thank you",order_status,positive,roman_urdu
+Mera order abhi kahan hai? Please let me know,order_status,neutral,roman_urdu
+Can you check the status of my parcel? Meherbani karke bata dein,order_status,neutral,english
+Meri shopping track kar dein please. I need some information,order_status,neutral,roman_urdu
+Has my package been dispatched yet? Bas maloomat chahiye,order_status,neutral,english
+Order ka update chahiye mujhe. Please let me know,order_status,neutral,roman_urdu
+What is happening with my shipment? Meherbani karke bata dein,order_status,neutral,english
+Order ki progress bata sakte hain? I need some information,order_status,neutral,roman_urdu
+Check my order details please Bas maloomat chahiye,order_status,neutral,english
+Where is my order right now? This is frustrating and unacceptable,order_status,negative,english
+Mera parcel ka status check kar dein. Yeh bohat pareshan kun hai,order_status,negative,roman_urdu
+Please track my purchase I am upset about this,order_status,negative,english
+Mera package dispatch hua ya nahi? Main is baat se naraz hun,order_status,negative,roman_urdu
+I need an update on my order This is frustrating and unacceptable,order_status,negative,english
+Meri shipment ka kya scene hai? Yeh bohat pareshan kun hai,order_status,negative,roman_urdu
+Could you tell me my order progress I am upset about this,order_status,negative,english
+Mere order ki details check karein please. Main is baat se naraz hun,order_status,negative,roman_urdu
+"My delivery is late Thanks, that would be great",delivery_delay,positive,english
+"Parcel time pe nahi aya. Shukriya, bohat meherbani",delivery_delay,positive,roman_urdu
+Courier is taking too long Really appreciate your help,delivery_delay,positive,english
+"Mera order delay hai, help karein. Bohat acha, thank you",delivery_delay,positive,roman_urdu
+"It has been days and no delivery Thanks, that would be great",delivery_delay,positive,english
+"Meri shipment late kyun hai? Shukriya, bohat meherbani",delivery_delay,positive,roman_urdu
+The delivery date passed already Really appreciate your help,delivery_delay,positive,english
+"Package abhi tak nahi pohancha. Bohat acha, thank you",delivery_delay,positive,roman_urdu
+Meri delivery late ho gayi hai. Please let me know,delivery_delay,neutral,roman_urdu
+The parcel has not arrived on time Meherbani karke bata dein,delivery_delay,neutral,english
+Courier bohat dair laga raha hai. I need some information,delivery_delay,neutral,roman_urdu
+"My order is delayed, please help Bas maloomat chahiye",delivery_delay,neutral,english
+Kayi din ho gaye delivery nahi hui. Please let me know,delivery_delay,neutral,roman_urdu
+Why is my shipment late? Meherbani karke bata dein,delivery_delay,neutral,english
+Delivery ki date guzar chuki hai. I need some information,delivery_delay,neutral,roman_urdu
+Package still hasn't shown up Bas maloomat chahiye,delivery_delay,neutral,english
+My delivery is late This is frustrating and unacceptable,delivery_delay,negative,english
+Parcel time pe nahi aya. Yeh bohat pareshan kun hai,delivery_delay,negative,roman_urdu
+Courier is taking too long I am upset about this,delivery_delay,negative,english
+"Mera order delay hai, help karein. Main is baat se naraz hun",delivery_delay,negative,roman_urdu
+It has been days and no delivery This is frustrating and unacceptable,delivery_delay,negative,english
+Meri shipment late kyun hai? Yeh bohat pareshan kun hai,delivery_delay,negative,roman_urdu
+The delivery date passed already I am upset about this,delivery_delay,negative,english
+Package abhi tak nahi pohancha. Main is baat se naraz hun,delivery_delay,negative,roman_urdu
+"I want to cancel my order Thanks, that would be great",cancellation,positive,english
+"Please meri purchase rok dein. Shukriya, bohat meherbani",cancellation,positive,roman_urdu
+Can I cancel before it ships? Really appreciate your help,cancellation,positive,english
+"Jo order diya tha woh cancel kar dein. Bohat acha, thank you",cancellation,positive,roman_urdu
+"I changed my mind, cancel it Thanks, that would be great",cancellation,positive,english
+"Cancellation ki request kaise karun? Shukriya, bohat meherbani",cancellation,positive,roman_urdu
+Do not dispatch my parcel Really appreciate your help,cancellation,positive,english
+"Aaj mera order cancel kar dein please. Bohat acha, thank you",cancellation,positive,roman_urdu
+Mujhe apna order cancel karna hai. Please let me know,cancellation,neutral,roman_urdu
+Please stop this purchase Meherbani karke bata dein,cancellation,neutral,english
+Ship hone se pehle cancel kar sakta hun? I need some information,cancellation,neutral,roman_urdu
+Cancel the order I placed Bas maloomat chahiye,cancellation,neutral,english
+"Mera irada badal gaya, cancel kar dein. Please let me know",cancellation,neutral,roman_urdu
+How do I request cancellation? Meherbani karke bata dein,cancellation,neutral,english
+Mera parcel dispatch mat karein. I need some information,cancellation,neutral,roman_urdu
+Please cancel this order today Bas maloomat chahiye,cancellation,neutral,english
+I want to cancel my order This is frustrating and unacceptable,cancellation,negative,english
+Please meri purchase rok dein. Yeh bohat pareshan kun hai,cancellation,negative,roman_urdu
+Can I cancel before it ships? I am upset about this,cancellation,negative,english
+Jo order diya tha woh cancel kar dein. Main is baat se naraz hun,cancellation,negative,roman_urdu
+"I changed my mind, cancel it This is frustrating and unacceptable",cancellation,negative,english
+Cancellation ki request kaise karun? Yeh bohat pareshan kun hai,cancellation,negative,roman_urdu
+Do not dispatch my parcel I am upset about this,cancellation,negative,english
+Aaj mera order cancel kar dein please. Main is baat se naraz hun,cancellation,negative,roman_urdu
+"How can I return this item? Thanks, that would be great",return,positive,english
+"Mujhe product wapas bhejna hai. Shukriya, bohat meherbani",return,positive,roman_urdu
+What is your return process? Really appreciate your help,return,positive,english
+"Unused cheez return kar sakta hun? Bohat acha, thank you",return,positive,roman_urdu
+"I would like to request a return Thanks, that would be great",return,positive,english
+"Product return kahan se start karun? Shukriya, bohat meherbani",return,positive,roman_urdu
+"The size doesn't fit, can I return it? Really appreciate your help",return,positive,english
+"Order wapas karne ka tareeqa bata dein. Bohat acha, thank you",return,positive,roman_urdu
+Yeh item wapas kaise karun? Please let me know,return,neutral,roman_urdu
+I need to send the product back Meherbani karke bata dein,return,neutral,english
+Return ka process kya hai? I need some information,return,neutral,roman_urdu
+Can I return an unused purchase? Bas maloomat chahiye,return,neutral,english
+Mujhe return request deni hai. Please let me know,return,neutral,roman_urdu
+Where do I start a product return? Meherbani karke bata dein,return,neutral,english
+"Size fit nahi aya, return kar sakta hun? I need some information",return,neutral,roman_urdu
+Please guide me on returning my order Bas maloomat chahiye,return,neutral,english
+How can I return this item? This is frustrating and unacceptable,return,negative,english
+Mujhe product wapas bhejna hai. Yeh bohat pareshan kun hai,return,negative,roman_urdu
+What is your return process? I am upset about this,return,negative,english
+Unused cheez return kar sakta hun? Main is baat se naraz hun,return,negative,roman_urdu
+I would like to request a return This is frustrating and unacceptable,return,negative,english
+Product return kahan se start karun? Yeh bohat pareshan kun hai,return,negative,roman_urdu
+"The size doesn't fit, can I return it? I am upset about this",return,negative,english
+Order wapas karne ka tareeqa bata dein. Main is baat se naraz hun,return,negative,roman_urdu
+"When will my refund arrive? Thanks, that would be great",refund,positive,english
+"Mere paise wapas nahi aye. Shukriya, bohat meherbani",refund,positive,roman_urdu
+Please check my refund status Really appreciate your help,refund,positive,english
+"Refund mein kitna time lagta hai? Bohat acha, thank you",refund,positive,roman_urdu
+"I want a refund for this order Thanks, that would be great",refund,positive,english
+"Refund account mein abhi tak nahi aya. Shukriya, bohat meherbani",refund,positive,roman_urdu
+Can you explain your refund process? Really appreciate your help,refund,positive,english
+"Refund ke bare mein help chahiye. Bohat acha, thank you",refund,positive,roman_urdu
+Mera refund kab milega? Please let me know,refund,neutral,roman_urdu
+I have not received my money back Meherbani karke bata dein,refund,neutral,english
+Mere refund ka status check karein. I need some information,refund,neutral,roman_urdu
+How long does a refund take? Bas maloomat chahiye,refund,neutral,english
+Is order ka refund chahiye. Please let me know,refund,neutral,roman_urdu
+Refund has not shown in my account Meherbani karke bata dein,refund,neutral,english
+Refund ka process samjha dein. I need some information,refund,neutral,roman_urdu
+My payment was returned? Need refund help Bas maloomat chahiye,refund,neutral,english
+When will my refund arrive? This is frustrating and unacceptable,refund,negative,english
+Mere paise wapas nahi aye. Yeh bohat pareshan kun hai,refund,negative,roman_urdu
+Please check my refund status I am upset about this,refund,negative,english
+Refund mein kitna time lagta hai? Main is baat se naraz hun,refund,negative,roman_urdu
+I want a refund for this order This is frustrating and unacceptable,refund,negative,english
+Refund account mein abhi tak nahi aya. Yeh bohat pareshan kun hai,refund,negative,roman_urdu
+Can you explain your refund process? I am upset about this,refund,negative,english
+Refund ke bare mein help chahiye. Main is baat se naraz hun,refund,negative,roman_urdu
+"My item arrived broken Thanks, that would be great",damaged_item,positive,english
+"Product kharab aya hai. Shukriya, bohat meherbani",damaged_item,positive,roman_urdu
+I received a cracked mug Really appreciate your help,damaged_item,positive,english
+"Parcel damage halat mein aya. Bohat acha, thank you",damaged_item,positive,roman_urdu
+"This device does not work and looks damaged Thanks, that would be great",damaged_item,positive,english
+"Item faulty hai, ab kya karun? Shukriya, bohat meherbani",damaged_item,positive,roman_urdu
+I want to report a damaged delivery Really appreciate your help,damaged_item,positive,english
+"Box daba hua hai aur parts missing hain. Bohat acha, thank you",damaged_item,positive,roman_urdu
+Mera item toota hua aya. Please let me know,damaged_item,neutral,roman_urdu
+The product is damaged Meherbani karke bata dein,damaged_item,neutral,english
+"Mug mein crack hai, mujhe damaged mila. I need some information",damaged_item,neutral,roman_urdu
+The package was damaged on arrival Bas maloomat chahiye,damaged_item,neutral,english
+Device kharab hai aur damaged lag raha hai. Please let me know,damaged_item,neutral,roman_urdu
+"The item is defective, what should I do? Meherbani karke bata dein",damaged_item,neutral,english
+Damaged delivery ki complaint karni hai. I need some information,damaged_item,neutral,roman_urdu
+Parts are missing and the box is crushed Bas maloomat chahiye,damaged_item,neutral,english
+My item arrived broken This is frustrating and unacceptable,damaged_item,negative,english
+Product kharab aya hai. Yeh bohat pareshan kun hai,damaged_item,negative,roman_urdu
+I received a cracked mug I am upset about this,damaged_item,negative,english
+Parcel damage halat mein aya. Main is baat se naraz hun,damaged_item,negative,roman_urdu
+This device does not work and looks damaged This is frustrating and unacceptable,damaged_item,negative,english
+"Item faulty hai, ab kya karun? Yeh bohat pareshan kun hai",damaged_item,negative,roman_urdu
+I want to report a damaged delivery I am upset about this,damaged_item,negative,english
+Box daba hua hai aur parts missing hain. Main is baat se naraz hun,damaged_item,negative,roman_urdu
+"What are your store hours? Thanks, that would be great",other,positive,english
+"Gift card available hai? Shukriya, bohat meherbani",other,positive,roman_urdu
+Can someone help me choose a product? Really appreciate your help,other,positive,english
+"Account ke bare mein sawal hai. Bohat acha, thank you",other,positive,roman_urdu
+"How do I contact your team? Thanks, that would be great",other,positive,english
+"Kisi representative se baat karni hai. Shukriya, bohat meherbani",other,positive,roman_urdu
+Do you offer discounts? Really appreciate your help,other,positive,english
+"Mujhe ek aur cheez mein help chahiye. Bohat acha, thank you",other,positive,roman_urdu
+Aapke store timings kya hain? Please let me know,other,neutral,roman_urdu
+Do you sell gift cards? Meherbani karke bata dein,other,neutral,english
+Product choose karne mein madad karein. I need some information,other,neutral,roman_urdu
+I have a question about my account Bas maloomat chahiye,other,neutral,english
+Team se rabta kaise karun? Please let me know,other,neutral,roman_urdu
+Can I speak to a representative? Meherbani karke bata dein,other,neutral,english
+Koi discount mil sakta hai? I need some information,other,neutral,roman_urdu
+I need help with something else Bas maloomat chahiye,other,neutral,english
+What are your store hours? This is frustrating and unacceptable,other,negative,english
+Gift card available hai? Yeh bohat pareshan kun hai,other,negative,roman_urdu
+Can someone help me choose a product? I am upset about this,other,negative,english
+Account ke bare mein sawal hai. Main is baat se naraz hun,other,negative,roman_urdu
+How do I contact your team? This is frustrating and unacceptable,other,negative,english
+Kisi representative se baat karni hai. Yeh bohat pareshan kun hai,other,negative,roman_urdu
+Do you offer discounts? I am upset about this,other,negative,english
+Mujhe ek aur cheez mein help chahiye. Main is baat se naraz hun,other,negative,roman_urdu

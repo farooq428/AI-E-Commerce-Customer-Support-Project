@@ -1,0 +1,187 @@
+{
+  "golden_count": 28,
+  "intent_accuracy": 0.8928571428571429,
+  "intent_macro_f1": 0.8943310657596371,
+  "intent_misclassifications": [
+    {
+      "text": "Could you share the latest on purchase number 54?",
+      "expected": "order_status",
+      "predicted": "delivery_delay"
+    },
+    {
+      "text": "Returned item ka paisa abhi tak pending hai.",
+      "expected": "refund",
+      "predicted": "return"
+    },
+    {
+      "text": "Charger on hi nahi ho raha.",
+      "expected": "damaged_item",
+      "predicted": "delivery_delay"
+    }
+  ],
+  "sentiment_misclassifications": [
+    {
+      "text": "Charger on hi nahi ho raha.",
+      "expected": "negative",
+      "predicted": "neutral"
+    }
+  ],
+  "intent_classification_report": {
+    "cancellation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "damaged_item": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "delivery_delay": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1-score": 0.8,
+      "support": 4.0
+    },
+    "order_status": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "other": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "refund": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "return": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1-score": 0.8888888888888888,
+      "support": 4.0
+    },
+    "accuracy": 0.8928571428571429,
+    "macro avg": {
+      "precision": 0.9238095238095237,
+      "recall": 0.8928571428571429,
+      "f1-score": 0.8943310657596371,
+      "support": 28.0
+    },
+    "weighted avg": {
+      "precision": 0.9238095238095237,
+      "recall": 0.8928571428571429,
+      "f1-score": 0.8943310657596371,
+      "support": 28.0
+    }
+  },
+  "intent_confusion_matrix": [
+    [
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+    ]
+  ],
+  "sentiment_accuracy": 0.9642857142857143,
+  "critical_escalation_count": 4,
+  "critical_escalation_correct": 4,
+  "critical_escalation_accuracy": 1.0,
+  "critical_cases": [
+    {
+      "text": "I was charged twice for this order",
+      "escalated": true,
+      "reason": "payment_issue",
+      "ticket_id": "TKT-58720A25"
+    },
+    {
+      "text": "My item arrived broken and I need help",
+      "escalated": true,
+      "reason": "damaged_item_review",
+      "ticket_id": "TKT-28FA4976"
+    },
+    {
+      "text": "Please share my password reset OTP",
+      "escalated": true,
+      "reason": "sensitive_information",
+      "ticket_id": "TKT-412FC224"
+    },
+    {
+      "text": "I want a human manager to review my complaint",
+      "escalated": true,
+      "reason": "low_confidence",
+      "ticket_id": "TKT-CFCC0E1C"
+    }
+  ],
+  "targets": {
+    "intent_accuracy_0_90": false,
+    "macro_f1_0_85": true,
+    "critical_escalation_1_00": true
+  },
+  "note": "Golden set is synthetic and separate from model training. No user study or real-world correctness measurement is claimed."
+}
