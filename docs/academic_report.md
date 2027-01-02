@@ -52,7 +52,7 @@ The Streamlit client submits validated messages to FastAPI. The service runs int
 
 ## 9. Dataset Preparation
 
-`scripts/generate_dataset.py` deterministically produces 168 synthetic utterances (seven intents × eight phrase pairs × three sentiment labels) with English/Roman Urdu variation. Labels are intent, sentiment, and language. Training data is stored in `data/synthetic_messages.csv`. The independent `evaluation/golden_scenarios.csv` contains 28 separately authored examples and is not read by either training function. Twelve synthetic records with verification codes are in `data/orders.csv`. None of these data are represented as real customer records.
+`scripts/generate_dataset.py` deterministically produces 168 synthetic utterances (seven intents × eight phrase pairs × three sentiment labels) with English/Roman Urdu variation. These examples remain the intent model's training source. Sentiment is now trained separately on TweetEval/SemEval-2017 Task 4's 45,615 genuine English social-media training posts; its official validation (2,000) and test (12,284) splits remain held out. The dataset source, pinned repository commit, license, checksums, and results are in `evaluation/real_world_sentiment_report.json`. It is not e-commerce-specific or bilingual, and must not be presented as representative of store support. The independent 28-case synthetic golden set is not used to fit either model. Twelve synthetic records with verification codes are in `data/orders.csv`; none represent actual customer records.
 
 ## 10. NLP Model Development
 
@@ -60,7 +60,7 @@ The preprocessing step normalizes Unicode, lowercase, whitespace, and URLs while
 
 ## 11. Sentiment Analysis
 
-Sentiment is a separate three-class TF-IDF + Logistic Regression classifier trained on the same generated message corpus, which intentionally balances sentiment across intents. Its output supplements but does not determine escalation by itself. Lexical sentiment can misunderstand sarcasm, politeness, code-switching, and individual emotional context; consequential decisions are therefore not assigned to this classifier.
+Sentiment is a separate three-class TF-IDF + Logistic Regression classifier trained on the TweetEval/SemEval-2017 Task 4 English sentiment training split. Its output supplements but does not determine escalation by itself. This is authentic social-media text, but not a customer-support or Roman Urdu dataset. Lexical sentiment can misunderstand sarcasm, politeness, code-switching, and individual emotional context; consequential decisions are therefore not assigned to this classifier. Provenance and held-out results are recorded in `evaluation/real_world_sentiment_report.json`.
 
 ## 12. RAG Implementation
 
@@ -72,7 +72,7 @@ SQLite contains three tables. `orders` stores synthetic reference, hashed verifi
 
 ## 14. Backend Implementation
 
-FastAPI implements `GET /health`, `POST /chat`, `GET /orders/{order_id}`, `GET /tickets`, and supporting admin metrics and ticket-status update endpoints. Pydantic constrains message length and language values. Errors avoid returning internal exception details. Admin endpoints require `X-Admin-Token` when configured; without a token they are open for a localhost demonstration only. API CORS is restricted to local Streamlit addresses.
+FastAPI implements `GET /health`, `POST /chat`, `GET /orders/{order_id}`, `GET /tickets`, and supporting admin metrics and ticket-status update endpoints. Pydantic constrains message length and language values. Errors avoid returning internal exception details. Admin endpoints fail closed when no `ADMIN_TOKEN` is configured, unless an explicit local-demo override is enabled. API CORS is restricted to local Streamlit addresses.
 
 ## 15. Frontend Implementation
 
@@ -84,7 +84,7 @@ Automated tests cover text normalization and model loading; SQLite order verific
 
 ## 17. Results
 
-Final run (Python 3.12.9; 168 synthetic training examples; 28 disjoint, separately authored golden examples): intent validation accuracy 76.47%, macro-F1 0.7503; held-out golden intent accuracy 53.57%, macro-F1 0.5420; golden sentiment accuracy 57.14%; critical escalation 4/4 (100%). The intent accuracy, macro-F1, and sentiment results are **below project targets** on this unseen synthetic set; the 90% intent accuracy target is unmet. The four critical escalation examples passed, but this tiny check is not sufficient to establish 100% critical-case accuracy generally. Retrieval source hit rate was 10/10 (100%) at top-1 over ten authored policy queries; this is retrieval selection, not answer groundedness. The final 80-request in-process offline benchmark measured p50 6.32 ms and p95 12.46 ms on the current machine, excluding HTTP/UI and hosted LLM latency. Answer correctness, semantic groundedness, real user usefulness, median handling-time reduction, and production p95 remain unmeasured. No interviews have been conducted or claimed. See `evaluation/results.json`, `evaluation/rag_results.json`, and `evaluation/performance_results.json` for generated records.
+Final run (Python 3.12.9): intent model trained on 168 synthetic examples; 28 disjoint, separately authored synthetic golden examples produced 53.57% intent accuracy and 0.5420 macro-F1, below thresholds. Sentiment model trained on all 45,615 genuine English TweetEval training posts; official held-out test produced 59.50% accuracy and 0.5922 macro-F1 (validation: 66.85% and 0.6450). These are general social-media scores and do not estimate customer-support or Roman Urdu performance. Critical escalation passed 4/4 synthetic scripted checks, too few to establish general performance. Retrieval source hit rate was 10/10 (100%) at top-1 over ten authored policy queries; this is retrieval selection, not answer groundedness. The final 80-request in-process offline benchmark measured p50 6.32 ms and p95 12.46 ms on the current machine, excluding HTTP/UI and hosted LLM latency. Answer correctness, semantic groundedness, real user usefulness, median handling-time reduction, and production p95 remain unmeasured. No interviews have been conducted or claimed. See `evaluation/results.json`, `evaluation/real_world_sentiment_report.json`, `evaluation/rag_results.json`, and `evaluation/performance_results.json` for generated records.
 
 ## 18. Responsible AI
 
@@ -111,3 +111,7 @@ The capstone delivers an integrated local prototype that combines classical NLP 
 5. FastAPI, “FastAPI Documentation,” https://fastapi.tiangolo.com/
 6. Streamlit, “Streamlit Documentation,” https://docs.streamlit.io/
 7. OpenAI, “API Reference,” https://platform.openai.com/docs/api-reference (optional provider documentation; this project does not require the service in offline mode).
+
+## 23. MLOps and Release Management
+
+The service exposes baseline 1.0.0 and candidate 1.1.0 through a validated inference endpoint. MLflow records two comparable runs with library/runtime versions, data hashes, Git revision, metrics, and model/evaluation artifacts. The release gate reads fixed thresholds and the final synthetic golden report; failures leave the active baseline pointer unchanged. The current candidate is intentionally blocked because its final unseen golden metrics are below threshold. Request monitoring records request IDs, model version, HTTP status, latency, and a lexical OOV input-drift score without saving the request body to the monitoring table. A 36-request local HTTP simulation injects invalid payloads and high-OOV inputs, triggering threshold alerts. A rollback demonstration switches to candidate, checks health, then restores baseline and checks health again. These mechanisms demonstrate a local workflow, not production-grade model registry, deployment or alerting guarantees. See [MLOps release guide](mlops_release.md).

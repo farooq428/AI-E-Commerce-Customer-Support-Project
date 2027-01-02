@@ -3,5 +3,10 @@
 __pycache__
 .pytest_cache
 .env
+.env.*
+!.env.example
 storage
 *.sqlite3
+*.pptx
+data/external
+data/real_world_sentiment.csv

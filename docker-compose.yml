@@ -1,6 +1,9 @@
 services:
   api:
-    build: .
+    build:
+      context: .
+      args:
+        INSTALL_LLM: ${INSTALL_LLM:-false}
     command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000
     ports:
       - "127.0.0.1:8000:8000"
@@ -10,11 +13,15 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      ALLOW_UNAUTHENTICATED_ADMIN: ${ALLOW_UNAUTHENTICATED_ADMIN:-false}
       ENABLE_SENTENCE_TRANSFORMERS: ${ENABLE_SENTENCE_TRANSFORMERS:-false}
     volumes:
       - ./storage:/app/storage
   frontend:
-    build: .
+    build:
+      context: .
+      args:
+        INSTALL_LLM: ${INSTALL_LLM:-false}
     command: streamlit run Home.py --server.address=0.0.0.0 --server.port=8501
     ports:
       - "127.0.0.1:8501:8501"

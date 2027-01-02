@@ -1,3 +1,5 @@
+import re
+
 from app.db.database import Database
 from app.services.support import SupportService
 
@@ -19,7 +21,9 @@ class FakeRetriever:
 
 
 class FakeGenerator:
+    last_question = None
     def generate(self, question, passages, language):
+        self.last_question = question
         return "Refunds are reviewed after return inspection.", "test", True
 
 
@@ -47,3 +51,18 @@ def test_damaged_items_escalate_for_human_review(tmp_path):
     assert response["intent"] == "damaged_item"
     assert response["escalated"] is True
     assert response["escalation_reason"] == "damaged_item_review"
+
+
+def test_personal_data_is_redacted_before_generator_call(tmp_path, monkeypatch):
+    # Keep this test focused on the downstream scrubber; normal service policy
+    # escalates detected contact details before any hosted-model call.
+    monkeypatch.setattr("app.services.support.SENSITIVE_PATTERN", re.compile(r"password", re.I))
+    db = Database(tmp_path / "provider-privacy.sqlite3")
+    db.initialize()
+    generator = FakeGenerator()
+    service = SupportService(db, FakeClassifier(), FakeSentiment(), FakeRetriever(), generator)
+    service.process("Please explain the refund policy; email me at user@example.com or call 03001234567")
+    assert "user@example.com" not in generator.last_question
+    assert "03001234567" not in generator.last_question
+    assert "[redacted email]" in generator.last_question
+    assert "[redacted phone]" in generator.last_question

@@ -229,6 +229,9 @@ storage/*
 *.sqlite3
 *.sqlite3-journal
 *.joblib
+# External public corpora and derived training tables are downloaded/generated locally.
+data/external/
+data/real_world_sentiment.csv
 __pycache__/
 .venv/
 venv/

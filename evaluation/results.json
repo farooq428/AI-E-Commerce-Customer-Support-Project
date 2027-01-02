@@ -76,6 +76,11 @@
       "predicted": "negative"
     },
     {
+      "text": "The courier has not scanned my consignment yet.",
+      "expected": "neutral",
+      "predicted": "negative"
+    },
+    {
       "text": "The courier promised Tuesday, but nobody arrived.",
       "expected": "negative",
       "predicted": "neutral"
@@ -86,9 +91,14 @@
       "predicted": "positive"
     },
     {
-      "text": "I would prefer a larger size; is an exchange possible?",
+      "text": "Please retract my purchase before it leaves the warehouse.",
       "expected": "neutral",
-      "predicted": "positive"
+      "predicted": "negative"
+    },
+    {
+      "text": "Is booking ko wapas lena hai, ghalti se place hui.",
+      "expected": "negative",
+      "predicted": "neutral"
     },
     {
       "text": "May I ship this product back to your warehouse?",
@@ -99,11 +109,6 @@
       "text": "Label bhej dein, kapray fit nahi aaye.",
       "expected": "negative",
       "predicted": "neutral"
-    },
-    {
-      "text": "Raqam account mein wapas kab dikhegi?",
-      "expected": "neutral",
-      "predicted": "positive"
     },
     {
       "text": "Still waiting for the payment reversal from last week.",
@@ -118,15 +123,10 @@
     {
       "text": "My shirt has a tear along the seam.",
       "expected": "negative",
-      "predicted": "neutral"
+      "predicted": "positive"
     },
     {
-      "text": "Switch is faulty and the lamp will not power up.",
-      "expected": "negative",
-      "predicted": "neutral"
-    },
-    {
-      "text": "Aap curtains ke kitne rang rakhte hain?",
+      "text": "Please update the spelling of my profile address.",
       "expected": "neutral",
       "predicted": "positive"
     }

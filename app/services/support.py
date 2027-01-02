@@ -15,6 +15,15 @@ DAMAGED_INTENTS = {"damaged_item"}
 POLICY_INTENTS = {"delivery_delay", "cancellation", "return", "refund"}
 
 
+def redact_personal_data(text: str) -> str:
+    """Best-effort PII scrubbing before ticket persistence or hosted model calls."""
+    text = re.sub(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b", "[redacted email]", text)
+    text = re.sub(r"\b\d{5}-\d{7}-\d\b", "[redacted identity number]", text)
+    text = re.sub(r"\b(?:\+?92|0)?3\d{2}[- ]?\d{7}\b", "[redacted phone]", text)
+    text = re.sub(r"\b(?:\d[ -]*?){13,19}\b", "[redacted payment number]", text)
+    return text[:2000]
+
+
 class SupportService:
     def __init__(self, db: Database | None = None, classifier: IntentClassifier | None = None, sentiment: SentimentAnalyzer | None = None, retriever: PolicyRetriever | None = None, generator: ResponseGenerator | None = None):
         self.db = db or Database()
@@ -45,7 +54,7 @@ class SupportService:
         sources = []
         generation_mode = "routing"
         if reason:
-            safe_message = "[Sensitive request redacted; agent follow-up required]" if sensitive else re.sub(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b|\+?\d[\d ()-]{7,}\d", "[redacted contact/payment detail]", text)[:2000]
+            safe_message = "[Sensitive request redacted; agent follow-up required]" if sensitive else redact_personal_data(text)
             ticket = self.db.create_ticket(reason, safe_message, "high" if payment or sensitive else "normal")
             response = f"I've sent this to our human support team for review. Your ticket is {ticket['ticket_id']}. Please don't share passwords, OTPs, or full payment details here."
             if language.lower().startswith("roman"):
@@ -57,7 +66,7 @@ class SupportService:
                 response = "Order status secure tareeqe se Order Tracking page par check karein. Wahan order reference aur verification code dein; main chat mein order details guess ya disclose nahi karunga."
             escalated = False
         elif intent["intent"] == "other":
-            ticket = self.db.create_ticket("unclear_or_other", text, "normal")
+            ticket = self.db.create_ticket("unclear_or_other", redact_personal_data(text), "normal")
             response = f"I couldn't resolve that from the available store policies, so I've asked a human agent to follow up. Ticket: {ticket['ticket_id']}."
             if language.lower().startswith("roman"):
                 response = f"Available store policy se yeh masla solve nahi hua, is liye human agent follow up karega. Ticket: {ticket['ticket_id']}."
@@ -68,9 +77,9 @@ class SupportService:
             if language.lower().startswith("roman"):
                 retrieved_query += " " + intent["intent"].replace("_", " ")
             sources = self.retriever.retrieve(retrieved_query)
-            response, generation_mode, grounded = self.generator.generate(text, sources, "Roman Urdu" if language.lower().startswith("roman") else "English")
+            response, generation_mode, grounded = self.generator.generate(redact_personal_data(text), sources, "Roman Urdu" if language.lower().startswith("roman") else "English")
             escalated = not grounded
             if escalated:
-                ticket = self.db.create_ticket("policy_information_unavailable", text, "normal")
+                ticket = self.db.create_ticket("policy_information_unavailable", redact_personal_data(text), "normal")
                 response += f" Ticket: {ticket['ticket_id']}."
         return {"response": response, "intent": intent["intent"], "intent_confidence": round(intent["confidence"], 4), "sentiment": sentiment["sentiment"], "sentiment_confidence": round(sentiment["confidence"], 4), "escalated": escalated, "escalation_reason": reason, "ticket_id": ticket["ticket_id"] if escalated else None, "sources": [{"source": p["source"], "chunk": p["chunk"], "score": p["score"]} for p in sources], "generation_mode": generation_mode, "retrieval_mode": self.retriever.mode}

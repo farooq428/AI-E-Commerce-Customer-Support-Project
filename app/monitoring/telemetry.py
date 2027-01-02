@@ -41,7 +41,7 @@ class Telemetry:
         index = min(len(ordered) - 1, max(0, int((percentile / 100) * len(ordered) + 0.999999) - 1))
         return ordered[index]
 
-    def report(self, error_threshold: float = 0.05, p95_threshold_ms: float = 8000, drift_threshold: float = 0.35) -> dict[str, Any]:
+    def report(self, error_threshold: float = 0.05, p95_threshold_ms: float = 8000, drift_threshold: float = 0.30) -> dict[str, Any]:
         rows = self.samples()
         if not rows:
             return {"sample_count": 0, "error_rate": 0.0, "p95_latency_ms": 0.0, "drift_score": 0.0, "alerts": []}

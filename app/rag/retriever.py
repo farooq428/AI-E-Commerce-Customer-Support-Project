@@ -49,8 +49,10 @@ class PolicyRetriever:
             self._encoder = SentenceTransformer(settings.embedding_model)
             client = chromadb.PersistentClient(path=str(settings.vector_path))
             self._collection = client.get_or_create_collection(name="store_policy_chunks", metadata={"hnsw:space": "cosine"})
-            existing = self._collection.get(include=[])
-            if set(existing.get("ids", [])) != {chunk["id"] for chunk in self.chunks}:
+            existing = self._collection.get(include=["documents"])
+            expected_documents = {chunk["id"]: chunk["text"] for chunk in self.chunks}
+            stored_documents = dict(zip(existing.get("ids", []), existing.get("documents", [])))
+            if stored_documents != expected_documents:
                 if existing.get("ids"):
                     self._collection.delete(ids=existing["ids"])
                 vectors = self._encoder.encode([chunk["text"] for chunk in self.chunks], normalize_embeddings=True).tolist()

@@ -13,7 +13,11 @@ from scripts.generate_dataset import main as generate_data
 def main():
     generate_data()
     intent_metrics = train_intent_model()
-    sentiment_metrics = train_sentiment_model()
+    real_sentiment_path = ROOT / "data" / "real_world_sentiment.csv"
+    sentiment_metrics = train_sentiment_model(
+        csv_path=real_sentiment_path if real_sentiment_path.exists() else None,
+        fit_on_all=real_sentiment_path.exists(),
+    )
     db = Database()
     db.initialize()
     with (ROOT / "data" / "orders.csv").open(encoding="utf-8", newline="") as file:

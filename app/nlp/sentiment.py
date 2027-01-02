@@ -25,7 +25,7 @@ def build_pipeline() -> Pipeline:
     ])
 
 
-def train_sentiment_model(csv_path: Path | str | None = None, model_path: Path | str = MODEL_PATH) -> dict:
+def train_sentiment_model(csv_path: Path | str | None = None, model_path: Path | str = MODEL_PATH, fit_on_all: bool = False) -> dict:
     path = Path(csv_path) if csv_path else ROOT / "data" / "synthetic_messages.csv"
     df = pd.read_csv(path)
     train, valid = train_test_split(df, test_size=0.2, random_state=42, stratify=df["sentiment"])
@@ -35,8 +35,13 @@ def train_sentiment_model(csv_path: Path | str | None = None, model_path: Path |
     precision, recall, f1, _ = precision_recall_fscore_support(valid["sentiment"], pred, average="macro", zero_division=0)
     target = Path(model_path)
     target.parent.mkdir(parents=True, exist_ok=True)
+    fitted_size = len(train)
+    if fit_on_all:
+        model = build_pipeline()
+        model.fit(df["text"], df["sentiment"])
+        fitted_size = len(df)
     joblib.dump(model, target)
-    metrics = {"accuracy": float(accuracy_score(valid["sentiment"], pred)), "precision_macro": float(precision), "recall_macro": float(recall), "f1_macro": float(f1), "train_size": len(train), "validation_size": len(valid)}
+    metrics = {"accuracy": float(accuracy_score(valid["sentiment"], pred)), "precision_macro": float(precision), "recall_macro": float(recall), "f1_macro": float(f1), "train_size": len(train), "validation_size": len(valid), "final_fit_size": fitted_size}
     report_path = ROOT / "evaluation" / "sentiment_validation.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")

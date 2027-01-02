@@ -1,8 +1,9 @@
 {
-  "accuracy": 1.0,
-  "precision_macro": 1.0,
-  "recall_macro": 1.0,
-  "f1_macro": 1.0,
-  "train_size": 134,
-  "validation_size": 34
+  "accuracy": 0.6513208374438233,
+  "precision_macro": 0.6210977931041383,
+  "recall_macro": 0.6358560366923168,
+  "f1_macro": 0.6270451968098186,
+  "train_size": 36492,
+  "validation_size": 9123,
+  "final_fit_size": 45615
 }

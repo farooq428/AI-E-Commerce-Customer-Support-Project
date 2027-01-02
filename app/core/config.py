@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
     admin_token: str = ""
+    allow_unauthenticated_admin: bool = False
     database_path: str = "storage/support.sqlite3"
     chroma_path: str = "storage/chroma"
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
