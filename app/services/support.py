@@ -40,6 +40,7 @@ class SupportService:
         sensitive = bool(SENSITIVE_PATTERN.search(text))
         injection = bool(INJECTION_PATTERNS.search(text))
         reason = None
+        needs_clarification = False
         if payment:
             reason = "payment_issue"
         elif sensitive:
@@ -47,7 +48,7 @@ class SupportService:
         elif intent["intent"] in DAMAGED_INTENTS:
             reason = "damaged_item_review"
         elif intent["confidence"] < 0.30:
-            reason = "low_confidence"
+            needs_clarification = True
         elif sentiment["sentiment"] == "negative" and COMPLAINT_PATTERN.search(text):
             reason = "unresolved_complaint"
 
@@ -60,6 +61,11 @@ class SupportService:
             if language.lower().startswith("roman"):
                 response = f"Yeh mamla human support ko bhej diya hai. Aapka ticket {ticket['ticket_id']} hai. Password, OTP ya mukammal payment details yahan share na karein."
             escalated = True
+        elif needs_clarification:
+            response = "I can help with an order, delivery, cancellation, return, or refund. Which one do you need help with?"
+            if language.lower().startswith("roman"):
+                response = "Main order, delivery, cancellation, return, ya refund mein madad kar sakta hun. Aapko kis cheez mein madad chahiye?"
+            escalated = False
         elif intent["intent"] == "order_status":
             response = "I can check order status securely on the Order Tracking page. Enter your order reference and its verification code there; I won't guess or disclose order details in chat."
             if language.lower().startswith("roman"):
@@ -82,4 +88,4 @@ class SupportService:
             if escalated:
                 ticket = self.db.create_ticket("policy_information_unavailable", redact_personal_data(text), "normal")
                 response += f" Ticket: {ticket['ticket_id']}."
-        return {"response": response, "intent": intent["intent"], "intent_confidence": round(intent["confidence"], 4), "sentiment": sentiment["sentiment"], "sentiment_confidence": round(sentiment["confidence"], 4), "escalated": escalated, "escalation_reason": reason, "ticket_id": ticket["ticket_id"] if escalated else None, "sources": [{"source": p["source"], "chunk": p["chunk"], "score": p["score"]} for p in sources], "generation_mode": generation_mode, "retrieval_mode": self.retriever.mode}
+        return {"response": response, "intent": intent["intent"], "intent_confidence": round(intent["confidence"], 4), "sentiment": sentiment["sentiment"], "sentiment_confidence": round(sentiment["confidence"], 4), "escalated": escalated, "escalation_reason": reason, "clarification_required": needs_clarification, "ticket_id": ticket["ticket_id"] if escalated else None, "sources": [{"source": p["source"], "chunk": p["chunk"], "score": p["score"]} for p in sources], "generation_mode": generation_mode, "retrieval_mode": self.retriever.mode}

@@ -9,6 +9,11 @@ class FakeClassifier:
         return {"intent": "damaged_item" if "broken" in text.lower() else "refund", "confidence": .95}
 
 
+class LowConfidenceClassifier:
+    def predict(self, text):
+        return {"intent": "return", "confidence": .22}
+
+
 class FakeSentiment:
     def predict(self, text):
         return {"sentiment": "negative", "confidence": .9}
@@ -51,6 +56,33 @@ def test_damaged_items_escalate_for_human_review(tmp_path):
     assert response["intent"] == "damaged_item"
     assert response["escalated"] is True
     assert response["escalation_reason"] == "damaged_item_review"
+
+
+def test_ambiguous_message_requests_clarification_without_creating_ticket(tmp_path):
+    db = Database(tmp_path / "clarification.sqlite3")
+    db.initialize()
+    service = SupportService(db, LowConfidenceClassifier(), FakeSentiment(), FakeRetriever(), FakeGenerator())
+
+    result = service.process("hello how to some items", "English")
+
+    assert result["clarification_required"] is True
+    assert result["escalated"] is False
+    assert result["ticket_id"] is None
+    assert "Which one" in result["response"]
+    with db.connect() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM support_tickets").fetchone()[0] == 0
+
+
+def test_ambiguous_roman_urdu_message_gets_roman_urdu_clarification(tmp_path):
+    db = Database(tmp_path / "clarification-roman.sqlite3")
+    db.initialize()
+    service = SupportService(db, LowConfidenceClassifier(), FakeSentiment(), FakeRetriever(), FakeGenerator())
+
+    result = service.process("Salam, mujhe madad chahiye", "Roman Urdu")
+
+    assert result["clarification_required"] is True
+    assert result["escalated"] is False
+    assert "Aapko kis cheez" in result["response"]
 
 
 def test_personal_data_is_redacted_before_generator_call(tmp_path, monkeypatch):
